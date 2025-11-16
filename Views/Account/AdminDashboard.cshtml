@@ -1,0 +1,27 @@
+﻿<h2 class="mb-4">📚 Admin Dashboard</h2>
+
+<div class="card shadow p-4">
+    
+
+    <hr />
+
+    <div class="d-flex flex-wrap gap-3">
+
+
+        <a class="btn btn-primary" asp-controller="Books" asp-action="Create"> Add New Book</a>
+        <a class="btn btn-warning" asp-controller="Books" asp-action="showbook">Manage Books</a>
+        <a class="btn btn-primary" asp-controller="Account" asp-action="ShowUser">Manage User</a>
+        <a class="btn btn-warning" asp-controller="Books" asp-action="showbook"> Manage Order</a>
+
+    </div>
+
+     
+</div>
+
+<br />
+<br />
+<div class="row mt-4">
+    <div class="col text-start">
+        <a class="btn btn-outline-primary" asp-controller="Home" asp-action="Index">Logout</a>
+    </div>
+</div>

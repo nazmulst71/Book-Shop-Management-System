@@ -1,0 +1,60 @@
+﻿ @model List<Book>
+@{
+}
+
+ 
+
+<h2 class="text-center mb-5">List of Books</h2>
+
+<div class="row p-2">
+    <div class="col">
+        <a class="btn btn-primary" asp-controller="Books" asp-action="Create">Add New Book </a>
+
+    </div>    
+ </div>
+
+ <div class="row p-3">
+    <div class="col">
+        <a class="btn btn-outline-primary" asp-controller="Account" asp-action="AdminDashboard">Back</a>
+    </div>
+ </div>
+
+<table class="table align-middle"> 
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author Name</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Created At</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Id</td>
+                <td>@book.Title</td>
+                <td>@book.AuthorName</td>
+                <td>@book.Description</td>
+                <td>@book.Category</td>
+                <td>@(book.Price)$</td>
+                <td><img src="/books/@book.ImageFileName" width="60" height="60" /></td>
+                <td>@book.CreatedAt.ToString("MM-dd-yyyy")</td>
+                <td style="white-space:nowrap">
+                    <a class="btn btn-primary btn-sm" asp-controller="Books" asp-action="Edit" asp-route-Id="@book.Id"> Edit</a>
+                    <a class="btn btn-danger btn-sm" asp-controller="Books" asp-action="Delete" asp-route-Id="@book.Id"> Delete</a>
+
+                </td>
+            </tr>
+            
+        }
+
+    </tbody> 
+</table>
+ 

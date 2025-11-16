@@ -1,0 +1,48 @@
+﻿@model List<Book>
+@{
+    ViewData["Title"] = "Book Store";
+}
+
+<h2 class="text-center mb-4">Welcome to the MR.Book Store 🛒</h2> 
+<br>
+<br>
+<br>
+
+ <div class="row col-4 justify-content-center">
+    <form method="get" asp-controller="Home" asp-action="Index" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="searchTerm" class="form-control" placeholder="Search by book title..." value="@Context.Request.Query["searchTerm"]" />
+            <button type="submit" class="btn btn-outline-primary">Search</button>
+        </div>
+    </form>
+ </div>
+
+<div class="row">
+    @foreach (var book in Model)
+    {
+        <div class="col-md-3 mb-3">
+            <div class="card h-100 shadow-sm text-center">
+                <img src="/books/@book.ImageFileName" class="card-img-top img-fluid" style="height: 150px;  object-fit: cover;" />
+                <div class="card-body" >
+                    <h5 class="card-title">@book.Title</h5>
+                    <p class="card-text"><strong> @book.AuthorName </strong> </p>
+                    <p class="card-text"> <strong>Price:</strong> @book.Price $ </p>
+                                      
+                </div>
+                <div class="card-footer text-center">
+                    @if (book.Quantity > 0)
+                    {
+                        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                            <input type="hidden" name="bookId" value="@book.Id" />
+                            <button type="submit" class="btn btn-primary">Add to Cart</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Out of Stock</span>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
